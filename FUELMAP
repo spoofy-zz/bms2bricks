@@ -1,0 +1,87 @@
+//FUELMAP JOB 1,INSMAP,CLASS=A,MSGCLASS=X,NOTIFY=RVEZ001
+//JOBPROC DD   DSN=KICKS.KICKSSYS.V1R5M0.PROCLIB,DISP=SHR
+// EXEC KIKMAPS,MAPNAME=FUELSET
+//COPY.SYSUT1 DD *
+         TITLE 'FUEL TRACKING - BMS MAP'
+***********************************************************************
+*  FUELMAP - BMS MAP FOR FUEL TRACKING PROGRAM                       *
+*  MAPSET: FUELSET    MAP: FUELMAP                                   *
+*  NOTE: CONTINUATION CHAR X MUST BE IN COLUMN 72                    *
+***********************************************************************
+FUELSET  DFHMSD TYPE=&SYSPARM,MODE=INOUT,LANG=COBOL,                   X
+               CTRL=FREEKB,TIOAPFX=YES,EXTATT=YES
+*
+FUELMAP  DFHMDI SIZE=(24,80),LINE=1,COLUMN=1
+***********************************************************************
+*  TITLE LINE                                                         *
+***********************************************************************
+TITL     DFHMDF POS=(1,25),LENGTH=28,ATTRB=(ASKIP,BRT),                X
+               INITIAL='*** EVIDENCIJA GORIVA ***'
+***********************************************************************
+*  INPUT FIELDS                                                       *
+***********************************************************************
+*  DATUM
+         DFHMDF POS=(5,5),LENGTH=6,ATTRB=ASKIP,                        X
+               INITIAL='DATUM:'
+DATUM    DFHMDF POS=(5,22),LENGTH=10,ATTRB=(UNPROT,IC),                X
+               HILIGHT=UNDERLINE
+         DFHMDF POS=(5,33),LENGTH=12,ATTRB=ASKIP,                      X
+               INITIAL='(DD.MM.YYYY)'
+*  KILOMETRI
+         DFHMDF POS=(7,5),LENGTH=10,ATTRB=ASKIP,                       X
+               INITIAL='KILOMETRI:'
+KILOM    DFHMDF POS=(7,22),LENGTH=7,ATTRB=(UNPROT,NUM),                X
+               HILIGHT=UNDERLINE
+         DFHMDF POS=(7,30),LENGTH=1,ATTRB=ASKIP
+*  KOLICINA GORIVA
+         DFHMDF POS=(9,5),LENGTH=16,ATTRB=ASKIP,                       X
+               INITIAL='KOLICINA GORIVA:'
+KOLIC    DFHMDF POS=(9,22),LENGTH=3,ATTRB=(UNPROT,NUM),                X
+               HILIGHT=UNDERLINE
+         DFHMDF POS=(9,26),LENGTH=1,ATTRB=ASKIP,INITIAL='.'
+KOLCD    DFHMDF POS=(9,28),LENGTH=2,ATTRB=(UNPROT,NUM),                X
+               HILIGHT=UNDERLINE
+         DFHMDF POS=(9,31),LENGTH=1,ATTRB=ASKIP,INITIAL='L'
+***********************************************************************
+*  OUTPUT FIELDS - CALCULATED VALUES                                  *
+***********************************************************************
+*  POTROSNJA (CONSUMPTION SINCE LAST)
+         DFHMDF POS=(12,5),LENGTH=22,ATTRB=ASKIP,                      X
+               INITIAL='POTROSNJA (L/100KM):'
+POTR     DFHMDF POS=(12,29),LENGTH=6,ATTRB=(ASKIP,BRT),                X
+               HILIGHT=UNDERLINE
+         DFHMDF POS=(12,36),LENGTH=1,ATTRB=ASKIP
+*  POTROSNJA UKUPNO (TOTAL CONSUMPTION)
+         DFHMDF POS=(14,5),LENGTH=22,ATTRB=ASKIP,                      X
+               INITIAL='UKUPNA POTROSNJA:'
+PTUK     DFHMDF POS=(14,29),LENGTH=6,ATTRB=(ASKIP,BRT),                X
+               HILIGHT=UNDERLINE
+         DFHMDF POS=(14,36),LENGTH=1,ATTRB=ASKIP
+***********************************************************************
+*  HELP TEXT AREA                                                     *
+***********************************************************************
+HLPTX    DFHMDF POS=(17,5),LENGTH=60,ATTRB=(ASKIP,BRT),                X
+               COLOR=YELLOW
+***********************************************************************
+*  PF KEY LABELS                                                      *
+***********************************************************************
+PFKEY    DFHMDF POS=(22,2),LENGTH=40,ATTRB=ASKIP,COLOR=BLUE,           X
+               INITIAL='F1=POMOC F3=IZLAZ F5=SPREMI F9=PROSJEK'
+PFKEY1   DFHMDF POS=(22,43),LENGTH=30,ATTRB=ASKIP,COLOR=BLUE,          X
+               INITIAL='CLEAR-BRISI POLJA'
+***********************************************************************
+*  STATUS MESSAGE - LAST LINE, SECOND HALF, RED                       *
+***********************************************************************
+MSG      DFHMDF POS=(24,20),LENGTH=60,ATTRB=(ASKIP,BRT),               X
+               COLOR=RED
+*
+         DFHMSD TYPE=FINAL
+         END
+/*
+//LINKMAP.SYSLMOD DD DSN=KICKS.KICKSSYS.V1R5M0.KIKRPL(FUELSET),
+//           DISP=SHR
+//COBMAP.SYSPRINT DD DSN=KICKS.KICKSSYS.V1R5M0.COBCOPY(FUELSET),
+//           DISP=SHR
+//GCCMAP.SYSPRINT DD DSN=KICKS.KICKSSYS.V1R5M0.GCCCOPY(FUELSET),
+//           DISP=SHR
+//

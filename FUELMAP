@@ -16,45 +16,45 @@ FUELMAP  DFHMDI SIZE=(24,80),LINE=1,COLUMN=1
 *  TITLE LINE                                                         *
 ***********************************************************************
 TITL     DFHMDF POS=(1,25),LENGTH=28,ATTRB=(ASKIP,BRT),                X
-               INITIAL='*** EVIDENCIJA GORIVA ***'
+               INITIAL='*** FUEL TRACKING ***'
 ***********************************************************************
 *  INPUT FIELDS                                                       *
 ***********************************************************************
-*  DATUM
+*  DATE
          DFHMDF POS=(5,5),LENGTH=6,ATTRB=ASKIP,                        X
-               INITIAL='DATUM:'
-DATUM    DFHMDF POS=(5,22),LENGTH=10,ATTRB=(UNPROT,IC),                X
+               INITIAL='DATE:'
+DATE     DFHMDF POS=(5,22),LENGTH=10,ATTRB=(UNPROT,IC),                X
                HILIGHT=UNDERLINE
          DFHMDF POS=(5,33),LENGTH=12,ATTRB=ASKIP,                      X
                INITIAL='(DD.MM.YYYY)'
-*  KILOMETRI
+*  ODOMETER
          DFHMDF POS=(7,5),LENGTH=10,ATTRB=ASKIP,                       X
-               INITIAL='KILOMETRI:'
-KILOM    DFHMDF POS=(7,22),LENGTH=7,ATTRB=(UNPROT,NUM),                X
+               INITIAL='ODOMETER:'
+ODOM     DFHMDF POS=(7,22),LENGTH=7,ATTRB=(UNPROT,NUM),                X
                HILIGHT=UNDERLINE
          DFHMDF POS=(7,30),LENGTH=1,ATTRB=ASKIP
-*  KOLICINA GORIVA
+*  FUEL AMOUNT
          DFHMDF POS=(9,5),LENGTH=16,ATTRB=ASKIP,                       X
-               INITIAL='KOLICINA GORIVA:'
-KOLIC    DFHMDF POS=(9,22),LENGTH=3,ATTRB=(UNPROT,NUM),                X
+               INITIAL='FUEL AMOUNT:'
+FUEL     DFHMDF POS=(9,22),LENGTH=3,ATTRB=(UNPROT,NUM),                X
                HILIGHT=UNDERLINE
          DFHMDF POS=(9,26),LENGTH=1,ATTRB=ASKIP,INITIAL='.'
-KOLCD    DFHMDF POS=(9,28),LENGTH=2,ATTRB=(UNPROT,NUM),                X
+FUELDEC  DFHMDF POS=(9,28),LENGTH=2,ATTRB=(UNPROT,NUM),                X
                HILIGHT=UNDERLINE
          DFHMDF POS=(9,31),LENGTH=1,ATTRB=ASKIP,INITIAL='L'
 ***********************************************************************
 *  OUTPUT FIELDS - CALCULATED VALUES                                  *
 ***********************************************************************
-*  POTROSNJA (CONSUMPTION SINCE LAST)
+*  CONSUMPTION SINCE LAST
          DFHMDF POS=(12,5),LENGTH=22,ATTRB=ASKIP,                      X
-               INITIAL='POTROSNJA (L/100KM):'
-POTR     DFHMDF POS=(12,29),LENGTH=6,ATTRB=(ASKIP,BRT),                X
+               INITIAL='CONSUMPTION (L/100KM):'
+CONS     DFHMDF POS=(12,29),LENGTH=6,ATTRB=(ASKIP,BRT),                X
                HILIGHT=UNDERLINE
          DFHMDF POS=(12,36),LENGTH=1,ATTRB=ASKIP
-*  POTROSNJA UKUPNO (TOTAL CONSUMPTION)
+*  TOTAL CONSUMPTION
          DFHMDF POS=(14,5),LENGTH=22,ATTRB=ASKIP,                      X
-               INITIAL='UKUPNA POTROSNJA:'
-PTUK     DFHMDF POS=(14,29),LENGTH=6,ATTRB=(ASKIP,BRT),                X
+               INITIAL='TOTAL CONSUMPTION:'
+TOTCONS  DFHMDF POS=(14,29),LENGTH=6,ATTRB=(ASKIP,BRT),                X
                HILIGHT=UNDERLINE
          DFHMDF POS=(14,36),LENGTH=1,ATTRB=ASKIP
 ***********************************************************************
@@ -66,9 +66,9 @@ HLPTX    DFHMDF POS=(17,5),LENGTH=60,ATTRB=(ASKIP,BRT),                X
 *  PF KEY LABELS                                                      *
 ***********************************************************************
 PFKEY    DFHMDF POS=(22,2),LENGTH=40,ATTRB=ASKIP,COLOR=BLUE,           X
-               INITIAL='F1=POMOC F3=IZLAZ F5=SPREMI F9=PROSJEK'
+               INITIAL='F1=HELP F3=EXIT F5=SAVE F9=AVERAGE'
 PFKEY1   DFHMDF POS=(22,43),LENGTH=30,ATTRB=ASKIP,COLOR=BLUE,          X
-               INITIAL='CLEAR-BRISI POLJA'
+               INITIAL='CLEAR=RESET FIELDS'
 ***********************************************************************
 *  STATUS MESSAGE - LAST LINE, SECOND HALF, RED                       *
 ***********************************************************************
